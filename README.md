@@ -1,26 +1,48 @@
 # 2026 梅內（南美絕戀 ver.）作品集互動檔案館
 
-> 「他在無盡堆疊的痛苦中更清醒，卻又清醒著非要奔赴下一個轉瞬即逝的夢。」<br>
-> —— 來自同好（引於《Over the Love》）
+純靜態、免打包工具（Zero-Build）的 GitHub Pages 單頁互動檔案館，完整保留「盛夏餘燼」與「布宜諾斯艾利斯雨夜」雙主題、思源宋體排版、六大分頁、讀者回音留言板（Google 試算表／Apps Script）、環境音景與按需載入架構。
 
-🔗 **線上閱讀檔案館**：https://chokmah19.github.io/neymessi_2026_archive/
+## 專案目錄結構
 
----
+```text
+neymessi_2026_archive/
+├── index.html                  # 輕量主殼（純 UI、雙主題樣式、六大分頁、留言板、音景、按需載入）
+├── README.md                   # 本說明檔
+├── assets/                     # 抽離的靜態背景與展板圖片（避免重複 base64 膨脹）
+│   ├── quote-bg.jpg
+│   ├── cinema-bg.jpg
+│   ├── plate-1.jpg
+│   └── plate-2.jpg
+└── data/
+    ├── catalog.json            # 輕量總目錄（19 篇作品 metadata、章節索引、命運路線、金句、暗號展品與配樂）
+    └── stories/                # 各篇獨立正文與側邊批註 JSON（點開才載入並快取）
+        ├── young-and-beautiful.json
+        ├── ...
+        ├── assassin.json
+        └── memento-mori.json
+```
 
-## 著作權與創作聲明
+## 本機預覽方式
 
-- **文字創作版權**：本檔案館收錄之所有小說正文、番外、Summary 與設定文字，**100% 歸原作者所有**，未經授權請勿轉載、二改或作為商業用途。
-- **網頁製作說明**：本互動檔案館之**網頁程式碼、版面視覺、互動功能、策展導讀與背景音景皆由 AI 協助創作生成**，僅作為個人作品的數位典藏與閱讀載體。
+因採用 `fetch("./data/...")` 按需載入，直接雙擊 `index.html`（`file://`）會受到瀏覽器安全限制。請使用任一方式在本機預覽：
 
----
+- **Python 內建伺服器**：在專案資料夾執行 `python3 -m http.server 8000`，再開啟 `http://localhost:8000`
+- **VS Code**：安裝 Live Server 擴充套件，於 `index.html` 按右鍵選 `Open with Live Server`
+- **GitHub Pages**：直接將整個資料夾內容（`index.html`、`assets/`、`data/`、`README.md`）上傳至儲存庫根目錄即可生效（全站採用相對路徑 `./data/...`，支援 `/neymessi_2026_archive/` 子路徑與 Notion iframe 嵌入）。
 
-## 最新版本更新內容（Release Notes）
+## 以後上架新完結作品：三步超簡明流程
 
-- **完整館藏與原文排版還原**：收錄 17 篇上架作品（14 篇已完結＋3 部長篇／番外連載中，共計 130,345 字），保留原檔粗體、斜體、段首空兩格與原始空行分段節奏，全站採用思源宋體（`Noto Serif TC`）呈現刊物閱讀感，並清楚標示 `R18`、`連載中` 與 `含策展批註`。
-- **無雷導讀體驗**：每篇作品的「一句話定調」全面改用原文 `Summary`（無 Summary 者採無雷簡介），並清理所有 Core Motifs 核心意象標籤與英文原名，避免閱讀前暴雷；《小妻子番外（四篇合輯）》直接沿用五篇原題名並支援章節快速跳轉。
-- **讀後回音留言板（免登入＋作者回覆）**：每篇正文底部新增獨立留言區，同好免註冊即可留言，作者可透過網頁「站長模式」或 Google 試算表直接回覆與管理留言。
-- **沉浸式閱讀與互動功能**：
-  - 一鍵切換 **盛夏餘燼**（羊皮紙酒紅）與 **布宜諾斯艾利斯雨夜**（深藍暗色＋窗面雨滴動態特效）。
-  - 內建純程式環境音景（細雨／雨夜琴韻／黑膠）與推薦配樂直達連結。
-  - 自動記憶各篇閱讀進度、單篇直達分享網址、策展人側邊逐段批註與散文排版切換。
-  - 六大分頁：編年檔案館、張力篩選與連讀、風格基因視覺化實驗室、金句抽卡機（支援 9:16 書籤與 16:9 寬銀幕字幕卡 PNG 下載）、策展人長評手記、暗號與物件館。
+1. **新增一篇故事檔**：在 `data/stories/` 新增 `<作品英文id>.json`（例如 `amor-fati.json`），結構為：
+   ```json
+   {
+     "id": "amor-fati",
+     "paragraphs": [
+       { "plain": "Summary", "html": "<strong>Summary</strong>" },
+       { "plain": "原文段落...", "html": "原文段落..." },
+       { "plain": "", "html": "", "blank": true }
+     ],
+     "marginalia": []
+   }
+   ```
+2. **在 `data/catalog.json` 登記目錄**：於 `works` 陣列新增該篇物件（填寫 `id`、`title`、`folder`、`date`、`wordCount`、`chapters`、`tags`、`logline`、`analysis`、`excerpts`、`hasFullText: true`），並視需要於 `soundtrackYoutube`、`fateRoute`、`museumExhibits` 補上條目。
+3. **上傳至 GitHub**：將新的 `data/stories/<id>.json` 與更新後的 `data/catalog.json` 推上儲存庫即可，`index.html` 完全不需改動。
