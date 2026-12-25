@@ -19,8 +19,8 @@ neymessi_2026_archive/
 │   ├── plate-1.jpg
 │   └── plate-2.jpg
 └── data/
-    ├── catalog.json            # 輕量總目錄（18 篇作品 metadata、章節索引、命運路線、金句、暗號展品、配樂）
-    └── stories/                # 17 篇獨立正文與側邊批註 JSON（點開才載入並快取；Over the Love 維持全文鎖定）
+    ├── catalog.json            # 輕量總目錄（20 篇作品 metadata、章節索引、命運路線、金句、暗號展品、配樂）
+    └── stories/                # 19 篇獨立正文與側邊批註 JSON（點開才載入並快取；Over the Love 維持全文鎖定）
         ├── young-and-beautiful.json
         ├── advent.json
         ├── am-i-even-real.json
@@ -47,7 +47,7 @@ neymessi_2026_archive/
 6. **等待部署並驗收（約 1–2 分鐘）**：
    - 點儲存庫上方的 **`Actions`** 分頁，等 `pages build and deployment` 變成綠色勾勾。
    - 用**無痕視窗**開啟 `https://chokmah19.github.io/neymessi_2026_archive/` 驗收（避開瀏覽器舊快取）：
-     - 首頁統計顯示 **18 篇（15 完結＋3 連載）**，17 篇正文與《Over the Love》鎖定狀態皆正常。
+     - 首頁統計顯示 **20 篇（16 完結＋4 連載）**，17 篇正文與《Over the Love》鎖定狀態皆正常。
      - 點開任一篇作品（如《Assassin》或《小妻子》）能正常載入正文、章節跳轉、推薦歌單與留言板。
      - 搜尋列輸入篇名／章節名，或開啟「連同正文一起搜」能正常命中並跳轉。
 
